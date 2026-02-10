@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025校园辣度挑战</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 首页 -->
+        <div id="page-home" class="page active">
+            <div class="container">
+                <!-- 管理入口 -->
+                <div class="admin-entry">
+                    <button onclick="navigateTo('admin')" class="admin-btn">⚙️</button>
+                </div>
+                
+                <!-- 标题 -->
+                <div class="title-section">
+                    <div class="emoji">🔥</div>
+                    <div class="main-title">2025<br/>校园辣度挑战</div>
+                    <div class="subtitle">Can you handle the heat?</div>
+                </div>
+
+                <!-- 累计人数 -->
+                <div class="glass-panel stats-panel">
+                    <div class="stats-label">累计挑战人数</div>
+                    <div class="stats-number" id="total-count">0</div>
+                </div>
+
+                <!-- 家乡排行榜 -->
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">📖 家乡排行榜</div>
+                        <button onclick="navigateTo('hometown-rank')" class="view-all-btn">查看全部 ></button>
+                    </div>
+                    <div id="top-provinces-list" class="rank-list"></div>
+                </div>
+
+                <!-- 王者排行榜 -->
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">🏆 王者排行榜</div>
+                        <button onclick="navigateTo('personal-rank')" class="view-all-btn">查看全部 ></button>
+                    </div>
+                    <div id="top-users-list" class="rank-list"></div>
+                </div>
+
+                <div class="spacer"></div>
+                
+                <div class="bottom-action">
+                    <button onclick="navigateTo('register')" class="btn-primary">立即报名参加</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 注册页面 -->
+        <div id="page-register" class="page">
+            <div class="container register-container">
+                <div class="glass-panel">
+                    <div class="register-header">
+                        <div class="register-title">立即报名</div>
+                        <div class="register-subtitle">加入吃辣挑战</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">昵称</label>
+                        <input type="text" id="nickname" class="form-input" placeholder="请输入昵称">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">家乡</label>
+                        <select id="province" class="form-select">
+                            <option value="">点击选择省份</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">挑战等级</label>
+                        <select id="level" class="form-select">
+                            <option value="">点击选择等级</option>
+                            <option value="入门级">入门级</option>
+                            <option value="进阶级">进阶级</option>
+                            <option value="挑战级">挑战级</option>
+                            <option value="地狱级">地狱级</option>
+                        </select>
+                    </div>
+
+                    <button onclick="submitRegister()" class="btn-primary register-btn">提交报名</button>
+                    <button onclick="navigateTo('home')" class="btn-back">返回</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 王者排行榜页面 -->
+        <div id="page-personal-rank" class="page">
+            <div class="container">
+                <div class="page-title">🏅 王者排行榜</div>
+                <div class="glass-panel">
+                    <div class="rank-table-header">
+                        <div class="rank-col-rank">排名</div>
+                        <div class="rank-col-player">选手</div>
+                        <div class="rank-col-score">积分</div>
+                    </div>
+                    <div id="personal-rank-list" class="rank-table-body"></div>
+                </div>
+                <button onclick="navigateTo('home')" class="btn-back">返回</button>
+            </div>
+        </div>
+
+        <!-- 家乡排行榜页面 -->
+        <div id="page-hometown-rank" class="page">
+            <div class="container">
+                <div class="page-title">📖 家乡排行榜</div>
+                <div class="glass-panel">
+                    <div class="rank-table-header">
+                        <div class="rank-col-rank">排名</div>
+                        <div class="rank-col-player">省份</div>
+                        <div class="rank-col-score">积分</div>
+                    </div>
+                    <div id="hometown-rank-list" class="rank-table-body"></div>
+                </div>
+                <button onclick="navigateTo('home')" class="btn-back">返回</button>
+            </div>
+        </div>
+
+        <!-- 管理页面 -->
+        <div id="page-admin" class="page">
+            <div class="container admin-container">
+                <div class="page-title">📊 数据统计管理</div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="share-total">0</div>
+                        <div class="stat-label">分享总次数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="share-friends">0</div>
+                        <div class="stat-label">分享好友</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="share-moments">0</div>
+                        <div class="stat-label">分享朋友圈</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="save-total">0</div>
+                        <div class="stat-label">保存总次数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="rank-click-total">0</div>
+                        <div class="stat-label">排行榜点击</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="rank-click-hometown">0</div>
+                        <div class="stat-label">家乡榜点击</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="rank-click-ultimate">0</div>
+                        <div class="stat-label">王者榜点击</div>
+                    </div>
+                </div>
+
+                <div class="admin-actions">
+                    <button onclick="loadStats()" class="btn-refresh">刷新数据</button>
+                    <button onclick="navigateTo('home')" class="btn-back">返回</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
